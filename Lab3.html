@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة كود بوك | متجر الكتب والدورات التقنية</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --soft: #eef2f7;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #dfe5ef;
+      --primary: #1d4ed8;
+      --secondary: #0f766e;
+      --accent: #b45309;
+      --danger: #dc2626;
+      --nav-bg: #0f172a;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    body.dark-theme {
+      --bg: #0b1120;
+      --card: #131c31;
+      --soft: #1b2742;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #273452;
+      --primary: #3b82f6;
+      --secondary: #14b8a6;
+      --accent: #f59e0b;
+      --nav-bg: #070c17;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .navbar {
+      background-color: var(--nav-bg);
+      color: #ffffff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .logo-title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .cart-pill {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 1px 7px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    .promo-strip {
+      background: linear-gradient(90deg, #1e3a8a, #0f766e);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      overflow: hidden;
+    }
+
+    .promo-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #promoTicker {
+      position: relative;
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 24px auto 50px;
+      padding: 0 16px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-bar h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+    }
+
+    .welcome-bar p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .book-card {
+      background: var(--soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .book-card.featured {
+      border-color: var(--accent) !important;
+      background: rgba(245, 158, 11, 0.12) !important;
+    }
+
+    .book-cat {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 12px;
+      background: rgba(29, 78, 216, 0.14);
+      color: var(--primary);
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .book-title {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+    }
+
+    .book-price {
+      font-weight: bold;
+      color: var(--secondary);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .book-details {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14.5px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .field:focus {
+      border-color: var(--primary);
+    }
+
+    textarea.field {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .row-flex .field {
+      flex: 1;
+      min-width: 180px;
+      margin-bottom: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #ffffff;
+      background: var(--primary);
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn.secondary { background: var(--secondary); }
+    .btn.accent { background: var(--accent); }
+    .btn.danger { background: var(--danger); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn.small {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    .list-box {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+
+    .list-box li {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .stat-tile {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-width: 145px;
+    }
+
+    .stat-tile span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-tile strong {
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .plans-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .plans-table th, .plans-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: right;
+    }
+
+    .privacy-log {
+      background: #0d1117;
+      color: #86efac;
+      padding: 14px;
+      border-radius: 10px;
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .remote-box {
+      background: var(--soft);
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        width: 100%;
+      }
+      .nav-btn {
+        flex: 1 1 46%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="promo-strip" id="promoBar">
+  <div class="promo-inner">
+    <span id="promoTicker">عرض الموسم: خصم 25% على باقة تطوير الويب الشاملة لفترة محدودة!</span>
+    <div class="row-flex" style="gap: 6px;">
+      <button class="btn small accent" id="btnAnimatePromo">تحريك العرض</button>
+      <button class="btn small danger" id="btnStopPromo">تثبيت</button>
+      <button class="btn small ghost" style="color:#fff; border-color:rgba(255,255,255,0.4);" id="btnHidePromo">إخفاء</button>
+    </div>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="nav-wrap">
+    <div class="logo-area">
+      <div class="logo-mark">CB</div>
+      <div class="logo-title">كود بوك</div>
+    </div>
+    <nav class="nav-links">
+      <button class="nav-btn active" data-view="catalogView">المكتبة والدورات</button>
+      <button class="nav-btn" data-view="cartView">السلة <span class="cart-pill" id="navCartCount">0</span></button>
+      <button class="nav-btn" data-view="supportView">طلب كتاب خاص</button>
+      <button class="nav-btn" data-view="accountView">حسابي والإعدادات</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="welcome-bar">
+    <div>
+      <h1 id="welcomeHeadline">أهلاً بك في منصة كود بوك</h1>
+      <p id="welcomeSub">مكتبة رقمية متكاملة لأحدث كتب ومراجع تطوير الويب والبرمجة.</p>
+    </div>
+    <div class="btn-row" style="margin-top:0;">
+      <button class="btn small ghost" id="btnShowPromo">إظهار شريط العروض</button>
+      <button class="btn small secondary" id="btnFontBoost">تكبير الخط</button>
+    </div>
+  </div>
+
+  <section id="catalogView" class="view active">
+
+    <div class="card">
+      <h2>تصفح الكتب والدورات</h2>
+      <div class="row-flex">
+        <input type="text" id="catalogSearch" class="field" placeholder="ابحث باسم الكتاب أو التقنية (مثلاً: جافاسكربت، قواعد بيانات)..." />
+        <button class="btn ghost" id="btnToggleCards">تبديل عرض البطاقات</button>
+        <button class="btn ghost" id="btnDimCards">تخفيف السطوع</button>
+      </div>
+      <p class="muted" style="margin: 10px 0 0;">نتيجة البحث الحالية: <strong id="searchEcho">عرض جميع الإصدارات</strong></p>
+
+      <div class="books-grid" id="booksGrid">
+        <article class="book-card" data-title="أساسيات تطوير الويب الحديث">
+          <span class="book-cat">تطوير الويب</span>
+          <h3 class="book-title">أساسيات تطوير الويب الحديث</h3>
+          <div class="book-price">15$</div>
+          <div class="btn-row">
+            <button class="btn small add-cart-btn" data-name="أساسيات تطوير الويب الحديث" data-price="15">أضف للسلة</button>
+            <button class="btn small ghost toggle-info">التفاصيل</button>
+            <button class="btn small accent mark-fav">تمييز</button>
+          </div>
+          <div class="book-details">دليل عملي لبناء صفحات متجاوبة باستخدام HTML5 وCSS3 وجافاسكربت الحديثة مع مشاريع تطبيقية.</div>
+        </article>
+
+        <article class="book-card" data-title="إتقان جافاسكربت التفاعلية">
+          <span class="book-cat">برمجة الواجهات</span>
+          <h3 class="book-title">إتقان جافاسكربت التفاعلية</h3>
+          <div class="book-price">20$</div>
+          <div class="btn-row">
+            <button class="btn small add-cart-btn" data-name="إتقان جافاسكربت التفاعلية" data-price="20">أضف للسلة</button>
+            <button class="btn small ghost toggle-info">التفاصيل</button>
+            <button class="btn small accent mark-fav">تمييز</button>
+          </div>
+          <div class="book-details">شرح شامل للتعامل مع DOM والأحداث والتخزين داخل المتصفح وتطوير واجهات سريعة الاستجابة.</div>
+        </article>
+
+        <article class="book-card" data-title="تصميم قواعد البيانات والتطبيقات">
+          <span class="book-cat">الأنظمة الخلفية</span>
+          <h3 class="book-title">تصميم قواعد البيانات والتطبيقات</h3>
+          <div class="book-price">18$</div>
+          <div class="btn-row">
+            <button class="btn small add-cart-btn" data-name="تصميم قواعد البيانات والتطبيقات" data-price="18">أضف للسلة</button>
+            <button class="btn small ghost toggle-info">التفاصيل</button>
+            <button class="btn small accent mark-fav">تمييز</button>
+          </div>
+          <div class="book-details">من النمذجة وبناء الجداول إلى ربط قواعد البيانات بواجهات برمجة التطبيقات وتأمين الجلسات.</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-flex" style="justify-content: space-between;">
+        <h2 style="margin:0;">باقات الاشتراك للطلاب</h2>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn small secondary" id="btnHighlightPlans">تمييز صفوف الجدول</button>
+          <button class="btn small ghost" id="btnResetPlans">إعادة التنسيق</button>
+        </div>
+      </div>
+      <table class="plans-table" id="plansTable">
+        <tr>
+          <th>الباقة</th>
+          <th>المميزات</th>
+          <th>السعر الشهري</th>
+        </tr>
+        <tr>
+          <td>الباقة المجانية</td>
+          <td>تصفح الملخصات وتجربة الكتب المفتوحة</td>
+          <td>0$</td>
+        </tr>
+        <tr>
+          <td>باقة الطالب</td>
+          <td>تحميل الكتب بصيغة PDF مع المشاريع المصدرية</td>
+          <td>9$</td>
+        </tr>
+        <tr>
+          <td>الباقة الاحترافية</td>
+          <td>جميع الدورات + شهادات إتمام + دعم مباشر</td>
+          <td>19$</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>مقترح اليوم من المكتبة السحابية</h2>
+      <p class="muted">اضغط الزر لجلب توصية قراءة فورية مباشرة من الخادم دون إعادة تحميل الصفحة.</p>
+      <button class="btn secondary" id="btnFetchSuggestion">جلب مقترح الآن</button>
+      <div class="remote-box" id="suggestionBox">لم يتم طلب مقترح بعد.</div>
+    </div>
+
+    <div class="card">
+      <h2>آراء وتقييمات القراء</h2>
+      <div class="row-flex">
+        <input type="text" id="reviewInput" class="field" placeholder="شاركنا رأيك في كتب المنصة..." />
+        <button class="btn" id="btnPostReview">نشر التقييم</button>
+      </div>
+      <ul class="list-box" id="reviewsList">
+        <li>
+          <span>الكتب مرتبة جداً ومناسبة لمشاريع الجامعة العملية.</span>
+          <button class="btn small danger remove-review">حذف</button>
+        </li>
+        <li>
+          <span>أمثلة جافاسكربت واضحة وساعدتني في بناء موقعي الأول.</span>
+          <button class="btn small danger remove-review">حذف</button>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section id="cartView" class="view">
+    <div class="card">
+      <h2>سلة المشتريات المحفوظة</h2>
+      <p class="muted">يتم حفظ عناصر سلتك تلقائياً على جهازك بحيث تجدها جاهزة حتى لو أغلقت المتصفح وعدت لاحقاً.</p>
+
+      <div class="stats-bar">
+        <div class="stat-tile">
+          <span>عدد العناصر</span>
+          <strong id="cartItemsTotal">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span>الإجمالي التقديري</span>
+          <strong id="cartPriceTotal">0$</strong>
+        </div>
+      </div>
+
+      <div class="row-flex">
+        <input type="text" id="customBookName" class="field" placeholder="أضف عنوان كتاب مخصص إلى سلتك..." />
+        <input type="number" id="customBookPrice" class="field" style="max-width: 140px;" placeholder="السعر ($)" min="1" value="12" />
+        <button class="btn" id="btnAddCustomCart">إضافة للسلة</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn danger" id="btnClearCart">تفريغ السلة بالكامل</button>
+      </div>
+
+      <ul class="list-box" id="cartList"></ul>
+    </div>
+  </section>
+
+  <section id="supportView" class="view">
+    <div class="card">
+      <h2>نموذج طلب كتاب غير متوفر</h2>
+      <p class="muted">نحفظ مسودة طلبك تلقائياً طوال تصفحك في هذا التبويب حتى لا تفقد ما كتبته عند التحديث، وتُمسح تلقائياً فور الإرسال أو إغلاق التبويب.</p>
+
+      <div class="stats-bar">
+        <div class="stat-tile">
+          <span>تحديثات الجلسة الحالية</span>
+          <strong id="sessionReloadCount">1</strong>
+        </div>
+        <div class="stat-tile">
+          <span>حالة المسودة</span>
+          <strong id="draftBadge" style="font-size: 14px;">مسودة جديدة</strong>
+        </div>
+      </div>
+
+      <input type="text" id="reqName" class="field" placeholder="اسمك الكامل" />
+      <input type="text" id="reqBook" class="field" placeholder="اسم الكتاب أو المرجع المطلوب" />
+      <textarea id="reqDetails" class="field" placeholder="أضف اسم المؤلف أو أي تفاصيل إضافية..."></textarea>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="btnSubmitRequest">إرسال الطلب</button>
+        <button class="btn ghost" id="btnClearRequest">مسح المسودة</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="accountView" class="view">
+    <div class="card">
+      <h2>تفضيلات الحساب والمظهر</h2>
+      <p class="muted">احفظ اسمك ومظهر الموقع المفضل لفترة مؤقتة، مع إمكانية إنهاء الجلسة ومسح التفضيلات فوراً في أي وقت.</p>
+
+      <div class="stats-bar">
+        <div class="stat-tile">
+          <span>العضو الحالي</span>
+          <strong id="activeMemberDisplay" style="font-size: 16px;">زائر</strong>
+        </div>
+        <div class="stat-tile">
+          <span>صلاحية التفضيلات</span>
+          <strong id="prefTimerDisplay">--</strong>
+        </div>
+      </div>
+
+      <div class="row-flex" style="margin-bottom: 10px;">
+        <input type="text" id="memberNameField" class="field" placeholder="اسم العرض في الموقع" />
+        <input type="password" id="memberPassField" class="field" value="CodeBook#26" placeholder="رمز المرور" />
+        <button class="btn ghost" id="btnTogglePassView">إظهار الرمز</button>
+      </div>
+
+      <div class="row-flex">
+        <select id="themePicker" class="field">
+          <option value="light">المظهر النهاري</option>
+          <option value="dark">المظهر الليلي</option>
+        </select>
+        <select id="durationPicker" class="field">
+          <option value="30">حفظ لمدة 30 ثانية</option>
+          <option value="60">حفظ لمدة 60 ثانية</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btnSaveAccountPrefs">حفظ التفضيلات</button>
+        <button class="btn ghost" id="btnInspectSession">تحديث حالة الجلسة</button>
+        <button class="btn accent" id="btnPrivacyAudit">فحص بيانات التصفح المخزنة</button>
+        <button class="btn danger" id="btnLogoutCookies">تسجيل الخروج وحذف الكوكيز</button>
+      </div>
+
+      <h3 style="margin-top: 20px;">بيانات الجلسة والخصوصية النشطة</h3>
+      <pre class="privacy-log" id="privacyOutput">لا توجد تفضيلات محفوظة حالياً</pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    منصة كود بوك الرقمية — جميع التفاعلات تعمل مباشرة في المتصفح (اضغط H لإخفاء شريط العروض وS لإظهاره).
+  </footer>
+
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+  if (typeof window.jQuery === "undefined") {
+    document.write('<script src="jquery-3.7.1.min.js"><\/script>');
+  }
+</script>
+
+<script>
+  function escapeHtml(text) {
+    const el = document.createElement("div");
+    el.textContent = text;
+    return el.innerHTML;
+  }
+
+  function switchView(viewId) {
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === viewId));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  });
+
+  const CART_KEY = "codebook_cart_items";
+
+  function readCart() {
+    try {
+      const raw = localStorage.getItem(CART_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeCart(items) {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+  }
+
+  function renderCart() {
+    const items = readCart();
+    const listEl = document.getElementById("cartList");
+    let totalCost = 0;
+
+    items.forEach(item => {
+      totalCost += Number(item.price) || 0;
+    });
+
+    document.getElementById("navCartCount").textContent = items.length;
+    document.getElementById("cartItemsTotal").textContent = items.length;
+    document.getElementById("cartPriceTotal").textContent = totalCost + "$";
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<li style="justify-content:center; color:var(--muted);">سلة المشتريات فارغة حالياً.</li>`;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    items.forEach((item, index) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <div>
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="muted" style="margin-right:8px;">(${item.price}$)</span>
+        </div>
+        <button class="btn small danger" data-remove-cart="${index}">إزالة</button>
+      `;
+      listEl.appendChild(li);
+    });
+  }
+
+  function addItemToCart(name, price) {
+    const items = readCart();
+    items.push({ name, price: Number(price) || 10 });
+    writeCart(items);
+    renderCart();
+  }
+
+  document.getElementById("btnAddCustomCart").addEventListener("click", () => {
+    const nameEl = document.getElementById("customBookName");
+    const priceEl = document.getElementById("customBookPrice");
+    const name = nameEl.value.trim();
+    if (!name) return;
+
+    addItemToCart(name, priceEl.value);
+    nameEl.value = "";
+  });
+
+  document.getElementById("cartList").addEventListener("click", (e) => {
+    const idx = e.target.dataset.removeCart;
+    if (idx === undefined) return;
+    const items = readCart();
+    items.splice(Number(idx), 1);
+    writeCart(items);
+    renderCart();
+  });
+
+  document.getElementById("btnClearCart").addEventListener("click", () => {
+    localStorage.removeItem(CART_KEY);
+    renderCart();
+  });
+
+  renderCart();
+
+  (function setupSessionForm() {
+    const counterKey = "codebook_session_views";
+    const visits = Number(sessionStorage.getItem(counterKey) || 0) + 1;
+    sessionStorage.setItem(counterKey, String(visits));
+    document.getElementById("sessionReloadCount").textContent = visits;
+
+    const reqName = document.getElementById("reqName");
+    const reqBook = document.getElementById("reqBook");
+    const reqDetails = document.getElementById("reqDetails");
+    const badge = document.getElementById("draftBadge");
+
+    reqName.value = sessionStorage.getItem("cb_req_name") || "";
+    reqBook.value = sessionStorage.getItem("cb_req_book") || "";
+    reqDetails.value = sessionStorage.getItem("cb_req_details") || "";
+
+    if (reqName.value || reqBook.value || reqDetails.value) {
+      badge.textContent = "تم استرجاع المسودة";
+    }
+
+    function saveSessionDraft() {
+      sessionStorage.setItem("cb_req_name", reqName.value);
+      sessionStorage.setItem("cb_req_book", reqBook.value);
+      sessionStorage.setItem("cb_req_details", reqDetails.value);
+      badge.textContent = "محفوظة مؤقتاً " + new Date().toLocaleTimeString();
+    }
+
+    [reqName, reqBook, reqDetails].forEach(el => el.addEventListener("input", saveSessionDraft));
+
+    document.getElementById("btnSubmitRequest").addEventListener("click", () => {
+      if (!reqBook.value.trim()) {
+        alert("يرجى كتابة اسم الكتاب المطلوب أولاً.");
+        return;
+      }
+      alert("تم استلام طلبك بنجاح وتفريغ بيانات الجلسة المؤقتة.");
+      sessionStorage.clear();
+      reqName.value = "";
+      reqBook.value = "";
+      reqDetails.value = "";
+      document.getElementById("sessionReloadCount").textContent = "0";
+      badge.textContent = "تم الإرسال بنجاح";
+    });
+
+    document.getElementById("btnClearRequest").addEventListener("click", () => {
+      sessionStorage.removeItem("cb_req_name");
+      sessionStorage.removeItem("cb_req_book");
+      sessionStorage.removeItem("cb_req_details");
+      reqName.value = "";
+      reqBook.value = "";
+      reqDetails.value = "";
+      badge.textContent = "تم مسح المسودة";
+    });
+  })();
+
+  let prefCountdown = null;
+
+  function setSiteCookie(name, value, seconds) {
+    document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; max-age=${seconds}; path=/; SameSite=Lax`;
+  }
+
+  function getSiteCookie(name) {
+    if (!document.cookie) return null;
+    const list = document.cookie.split("; ");
+    for (const entry of list) {
+      const sep = entry.indexOf("=");
+      if (sep === -1) continue;
+      if (decodeURIComponent(entry.slice(0, sep)) === name) {
+        return decodeURIComponent(entry.slice(sep + 1));
+      }
+    }
+    return null;
+  }
+
+  function applyAccountPreferences() {
+    const member = getSiteCookie("cb_member");
+    const theme = getSiteCookie("cb_theme");
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark-theme", isDark);
+    document.getElementById("themePicker").value = isDark ? "dark" : "light";
+    document.getElementById("activeMemberDisplay").textContent = member || "زائر";
+    document.getElementById("welcomeHeadline").textContent = member
+      ? `أهلاً بعودتك يا ${member} في منصة كود بوك`
+      : "أهلاً بك في منصة كود بوك";
+  }
+
+  function refreshPrivacyOutput(extra = "") {
+    const out = document.getElementById("privacyOutput");
+    if (document.cookie) {
+      out.textContent = document.cookie + (extra ? "\n\n" + extra : "");
+    } else {
+      out.textContent = "لا توجد ملفات ارتباط نشطة حالياً.";
+    }
+  }
+
+  function runPrefTimer(sec) {
+    clearInterval(prefCountdown);
+    let left = sec;
+    const el = document.getElementById("prefTimerDisplay");
+    el.textContent = left + " ثانية";
+
+    prefCountdown = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        clearInterval(prefCountdown);
+        el.textContent = "انتهت المدة";
+        applyAccountPreferences();
+        refreshPrivacyOutput();
+      } else {
+        el.textContent = left + " ثانية";
+      }
+    }, 1000);
+  }
+
+  document.getElementById("btnSaveAccountPrefs").addEventListener("click", () => {
+    const member = document.getElementById("memberNameField").value.trim() || "عضو جديد";
+    const theme = document.getElementById("themePicker").value;
+    const duration = Number(document.getElementById("durationPicker").value) || 30;
+
+    setSiteCookie("cb_member", member, duration);
+    setSiteCookie("cb_theme", theme, duration);
+    applyAccountPreferences();
+    refreshPrivacyOutput();
+    runPrefTimer(duration);
+  });
+
+  document.getElementById("btnInspectSession").addEventListener("click", () => {
+    applyAccountPreferences();
+    refreshPrivacyOutput();
+  });
+
+  document.getElementById("btnLogoutCookies").addEventListener("click", () => {
+    clearInterval(prefCountdown);
+    setSiteCookie("cb_member", "", 0);
+    setSiteCookie("cb_theme", "", 0);
+    setSiteCookie("cb_device_info", "", 0);
+    document.getElementById("prefTimerDisplay").textContent = "تم المسح";
+    applyAccountPreferences();
+    refreshPrivacyOutput();
+  });
+
+  document.getElementById("btnPrivacyAudit").addEventListener("click", () => {
+    const timeNow = new Date().toLocaleTimeString();
+    const screenRes = screen.width + "x" + screen.height;
+    const lang = navigator.language;
+    const url = window.location.href;
+
+    setSiteCookie("cb_device_info", `Time=${timeNow} | Res=${screenRes} | Lang=${lang}`, 30);
+    const details =
+      `ملخص بيانات الجلسة المسجلة:\n` +
+      `- الوقت: ${timeNow}\n` +
+      `- أبعاد الشاشة: ${screenRes}\n` +
+      `- اللغة: ${lang}\n` +
+      `- الصفحة الحالية: ${url}`;
+    refreshPrivacyOutput(details);
+    runPrefTimer(30);
+  });
+
+  applyAccountPreferences();
+  refreshPrivacyOutput();
+
+  $(document).ready(function () {
+    let fontEnlarged = false;
+
+    $("#btnFontBoost").click(function () {
+      fontEnlarged = !fontEnlarged;
+      $("#welcomeSub").css({
+        "font-size": fontEnlarged ? "17px" : "14px",
+        "font-weight": fontEnlarged ? "bold" : "normal",
+        "color": fontEnlarged ? "var(--primary)" : ""
+      });
+      $(this).text(fontEnlarged ? "إعادة حجم الخط" : "تكبير الخط");
+    });
+
+    $("#btnAnimatePromo").click(function () {
+      $("#promoTicker").animate({ right: "90px", opacity: 0.75 }, 2000).animate({ right: "0px", opacity: 1 }, 1200);
+    });
+
+    $("#btnStopPromo").click(function () {
+      $("#promoTicker").stop(true);
+    });
+
+    $("#btnHidePromo").click(function () {
+      $("#promoBar").hide(300);
+    });
+
+    $("#btnShowPromo").click(function () {
+      $("#promoBar").show(300);
+    });
+
+    $(document).keydown(function (e) {
+      if ($(e.target).is("input, textarea, select")) return;
+      if (e.which === 72) {
+        $("#promoBar").hide(250);
+      } else if (e.which === 83) {
+        $("#promoBar").show(250);
+      }
+    });
+
+    $("#catalogSearch").on("keyup", function () {
+      const q = $(this).val().trim();
+      $("#searchEcho").text(q !== "" ? q : "عرض جميع الإصدارات");
+      $(".book-card").each(function () {
+        const title = $(this).attr("data-title");
+        if (title.indexOf(q) !== -1) {
+          $(this).show();
+        } else {
+          $(this).hide();
+        }
+      });
+    });
+
+    $("#catalogSearch").focus(function () {
+      $(this).css("background-color", "#fffbeb");
+      $(this).css("color", "#111827");
+    });
+
+    $("#catalogSearch").blur(function () {
+      $(this).css("background-color", "");
+      $(this).css("color", "");
+    });
+
+    $("#btnToggleCards").click(function () {
+      $("#booksGrid").fadeToggle(350);
+    });
+
+    $("#btnDimCards").click(function () {
+      const currentOp = parseFloat($("#booksGrid").css("opacity"));
+      $("#booksGrid").fadeTo("fast", currentOp < 1 ? 1 : 0.45);
+    });
+
+    $(".toggle-info").click(function () {
+      $(this).closest(".book-card").find(".book-details").slideToggle(300);
+    });
+
+    $(".mark-fav").click(function () {
+      $(this).closest(".book-card").toggleClass("featured");
+    });
+
+    $(".book-card").hover(
+      function () { $(this).css("transform", "translateY(-3px)"); },
+      function () { $(this).css("transform", "translateY(0)"); }
+    );
+
+    $(".book-card").dblclick(function () {
+      $(this).find(".book-cat").html("<strong>اختيار مميز ★</strong>");
+    });
+
+    $(".add-cart-btn").click(function () {
+      const name = $(this).attr("data-name");
+      const price = $(this).attr("data-price");
+      addItemToCart(name, price);
+      const btn = $(this);
+      btn.text("تمت الإضافة ✓");
+      setTimeout(function () {
+        btn.text("أضف للسلة");
+      }, 900);
+    });
+
+    $("#btnHighlightPlans").click(function () {
+      $("#plansTable tr:even").css("background-color", "rgba(29, 78, 216, 0.1)");
+      $("#plansTable tr:odd").css("background-color", "rgba(15, 118, 110, 0.08)");
+      $("#plansTable tr:first").css({ "background-color": "#0f172a", "color": "#ffffff" });
+    });
+
+    $("#btnResetPlans").click(function () {
+      $("#plansTable tr").css({ "background-color": "", "color": "" });
+    });
+
+    $("#btnTogglePassView").click(function () {
+      const field = $("#memberPassField");
+      const isHidden = field.attr("type") === "password";
+      field.attr("type", isHidden ? "text" : "password");
+      $(this).text(isHidden ? "إخفاء الرمز" : "إظهار الرمز");
+    });
+
+    $("#btnPostReview").click(function () {
+      const text = $("#reviewInput").val().trim();
+      if (text === "") return;
+      $("#reviewsList").append(
+        `<li><span>${escapeHtml(text)}</span><button class="btn small danger remove-review">حذف</button></li>`
+      );
+      $("#reviewInput").val("");
+    });
+
+    $("#reviewsList").on("click", ".remove-review", function () {
+      $(this).parent().fadeOut(280, function () {
+        $(this).remove();
+      });
+    });
+
+    $("#btnFetchSuggestion").click(function () {
+      $("#suggestionBox").text("جاري جلب المقترح من الخادم...");
+      $.get("https://jsonplaceholder.typicode.com/posts/1", function (res) {
+        $("#suggestionBox").html(
+          `<strong>مقال مقترح (#${res.id}):</strong> ${escapeHtml(res.title)}<br><span class="muted">${escapeHtml(res.body)}</span>`
+        );
+      }).fail(function () {
+        $("#suggestionBox").text("تعذر الوصول للخادم حالياً، يرجى التحقق من اتصال الإنترنت.");
+      });
+    });
+  });
+</script>
+</body>
+</html>
