@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 20px;
+        }
+
+        .main-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .box {
+            border: 2px solid #333;
+            padding: 20px;
+            width: 250px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        #sweetsContainer {
+            display: none;
+            background-color: #fff8e7;
+            border-color: #d4a373;
+        }
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .calculator {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            width: 280px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        #display {
+            width: 100%;
+            height: 50px;
+            font-size: 22px;
+            text-align: left;
+            padding: 5px 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            direction: ltr;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .buttons button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .buttons button:hover {
+            background-color: #d0d0d0;
+        }
+        .buttons button.operator {
+            background-color: #ff9500;
+            color: white;
+        }
+        .buttons button.operator:hover {
+            background-color: #e08500;
+        }
+        .buttons button.clear {
+            background-color: #ff3b30;
+            color: white;
+        }
+        .buttons button.clear:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    إظهار التربيع = <button onclick="square()" id="btn">square</button>
+    <br><br>
+    إظهار التاريخ = <button onclick="showDate()" id="btn2">showDate</button>
+
+    <p id="myBox">النص الاصلي</p>
+    <button onclick="addNewElement()">اضف حاويه نصية</button>
+
+    <div class="main-wrapper">
+        <div class="box">
+            <h3>لوحة التحكم</h3>
+            <button onclick="showMenu()">إظهار قائمة الأصناف</button>
+        </div>
+
+        <div class="box" id="sweetsContainer">
+            <h3>قائمة أصناف الحلويات</h3>
+            <ul>
+                <li>كنافة بالقشطة</li>
+                <li>بقلاوة بالفستق</li>
+                <li>بسبوسة</li>
+                <li>تشيز كيك</li>
+                <li>أم علي</li>
+            </ul>
+            <button onclick="hideMenu()">إخفاء</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>الآلة الحاسبة</h2>
+    <div class="calculator">
+        <button class="dd" onclick="alettt('ali')">click</button>
+
+        <input type="text" id="display" onkeydown="handleKeyPress(event)">
+
+        <div class="buttons">
+            <button onclick="promett()" style="grid-column: span 4;">promet value</button>
+            <button class="clear" onclick="clearDisplay()" style="grid-column: span 3;">C</button>
+            <button onclick="appendValue('/')" class="operator">÷</button>
+
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button onclick="appendValue('*')" class="operator">×</button>
+
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button onclick="appendValue('-')" class="operator">-</button>
+
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue('+')" class="operator">+</button>
+
+            <button onclick="appendValue('0')" style="grid-column: span 2;">0</button>
+            <button onclick="appendValue('.')">.</button>
+            <button onclick="calculateResult()" class="operator">=</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <script>
+        var x = 10;
+        var x = 20;
+        x = 30;
+        console.log(x);
+        document.write(x + "<br>");
+
+        let y = 10;
+        console.log(y);
+
+        const z = 200;
+
+        if (true) {
+            var a = "value1";
+            let b = "value2";
+            const c = "value3";
+            console.log(b);
+        }
+        console.log(a);
+
+        let score = 100;
+        let namee = "أحمد";
+
+        document.write("<h1>مرحباً بكم</h1>");
+        document.write("<h1 style='color:red'>النتائج</h1>");
+
+        var name = "ali";
+        document.write("<br>");
+        document.write("welcome <br>");
+
+        let std_namew = window.prompt("أدخل اسمك من فضلك", "اسمك");
+        alert("أهلاً بك يا " + std_namew + " في موقعنا");
+
+        let city = window.prompt("أدخل اسم مدينتك من فضلك ؟ ");
+
+        let con = window.confirm(" هل تريد حفظ البيانات؟");
+        if (con == true) {
+            console.log("true");
+        } else {
+            console.log("false");
+        }
+
+        let numinteger = 25;
+        let numfloat = 2.4;
+        let std_name = "Ahmed";
+        let flag = true;
+        const dept_num = 20;
+
+        std_name = window.prompt("أدخل اسمك من فضلك", "اسمك");
+        document.write("<b> اسمك هو :" + std_name + "</b><br><hr>");
+
+        let password = "ali_2024";
+        let password1;
+        password1 = window.prompt("أدخل كلمة المرور");
+
+        if (password1 == password) {
+            alert("welcome");
+            let country;
+            country = window.prompt("أدخل اسم الدولة لتعرف عاصمتها ");
+
+            switch (country) {
+                case "اليمن":
+                    document.writeln("عاصمة دولة اليمن صنعاء ");
+                    break;
+                case "مصر":
+                    document.writeln("عاصمة دولة مصر القاهرة");
+                    break;
+                case "العراق":
+                    document.writeln("عاصمة دولة العراق بغداد");
+                    break;
+                case "الأردن":
+                    document.writeln("عاصمة دولة الأردن عمان ");
+                    break;
+                case "السودان":
+                    document.writeln("عاصمة دولة السودان الخرطوم ");
+                    break;
+                case "سوريا":
+                    document.writeln("عاصمة دولة سوريا دمشق");
+                    break;
+                case "فلسطين":
+                    document.writeln("عاصمة دولة فلسطين القدس");
+                    break;
+                default:
+                    document.writeln("الدولة التي أدخلتها ليست من ضمن الخيارات المتاحة ");
+            }
+            document.write("<br>");
+        } else {
+            alert("كلمة المرور غير صحيحة");
+        }
+
+        for (var i = 1; i <= 10; i++) {
+            document.write(i + " ");
+        }
+        document.write("<br>");
+
+        let fact = 1;
+        let num = prompt("أدخل رقم لمعرفة المضروب ");
+        for (let i = 1; i <= num; i++) {
+            fact *= i;
+        }
+        alert("مضروب العدد " + num + " هو :" + fact);
+
+        var i = 10;
+        while (i > 0) {
+            document.write(i + " ");
+            i--;
+        }
+        document.write("<br>");
+
+        i = 1;
+        do {
+            document.write("welcome" + " ");
+            i++;
+        } while (i <= 10);
+        document.write("<br><hr>");
+
+        function square() {
+            let x = 5;
+            let s = gets(x);
+            var ee = document.getElementById("btn");
+            ee.innerText = s;
+            return s;
+        }
+
+        function gets(y) {
+            return y * y;
+        }
+
+        function showMenu() {
+            let menu = document.getElementById("sweetsContainer");
+            menu.style.display = "block";
+            menu.style.background = "red";
+        }
+        function hideMenu() {
+            let menu = document.getElementById("sweetsContainer");
+            menu.style.display = "none";
+        }
+
+        function showDate() {
+            let date = document.getElementById("btn2");
+            let currentDate = new Date();
+            date.innerText = currentDate.toString();
+        }
+
+        function addNewElement() {
+            let box = document.getElementById("myBox");
+            let newP = document.createElement("p");
+            let result = square();
+            newP.textContent = "مربع العدد هو " + result;
+            newP.style.color = "#1a1a1a";
+            newP.style.border = "3px solid #ccc";
+            newP.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.1)";
+            box.appendChild(newP);
+        }
+
+        var student = new Array("Ahmed", "khalid", "Mohammed");
+        for (var k = 0; k < student.length; k++) {
+            document.write(student[k] + "<br/>");
+        }
+
+        var info = [1, "Ahmed", 24, "yemen"];
+        for (let i = 0; i < info.length; i++) {
+            document.write(info[i] + " ");
+        }
+        document.write("<br/>");
+
+        var names = [];
+        names[0] = "Ahmed";
+        names[1] = "Saleh";
+        names[2] = "Khalid";
+
+        for (i = 0; i < names.length; i++) {
+            document.write(names[i] + " ");
+        }
+        document.write("<br/>");
+
+        names.pop();
+        names.push("Sami", "Hassan");
+        for (i = 0; i < names.length; i++) {
+            document.write(names[i] + " ");
+        }
+        document.write("<br/>");
+
+        names.shift();
+        names.unshift("Abdullah");
+        for (i = 0; i < names.length; i++) {
+            document.write(names[i] + " ");
+        }
+        document.write("<br/>");
+
+        names.reverse();
+        for (i = 0; i < names.length; i++) {
+            document.write(names[i] + " ");
+        }
+        document.write("<br/><br/>");
+
+        let arr = [[1, 3, 5, 7], [9, 11, 13, 15], [17, 19, 21, 23]];
+        for (i = 0; i < arr.length; i++) {
+            for (let j = 0; j < arr[i].length; j++) {
+                document.write(arr[i][j] + " ");
+            }
+            document.write("<br/>");
+        }
+
+        const display = document.getElementById('display');
+
+        function alettt(d) {
+            alert(d);
+        }
+
+        function aaaa() {
+            alert("connectted");
+        }
+
+        function promett() {
+            const valueprom = window.prompt();
+            if (valueprom != null) {
+                display.value += valueprom;
+            }
+        }
+
+        function appendValue(value) {
+            const operators = ['+', '-', '*', '/'];
+            if (operators.includes(value)) {
+            }
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function calculateResult() {
+            if (!display.value) return;
+            const confrimalert = confirm('هل تريد حساب النتيجة؟');
+            if (confrimalert) {
+                try {
+                    const result = eval(display.value);
+                    alert('النتيجة هي: ' + result);
+                    display.value = result;
+                } catch (error) {
+                    alert('حدث خطأ! المعادلة غير صحيحة.');
+                    display.value = 'خطأ';
+                }
+            }
+        }
+
+        function handleKeyPress(event) {
+            const key = event.key;
+
+            if (key === 'Enter') {
+                event.preventDefault();
+                calculateResult();
+                return;
+            }
+
+            const allowedControls = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
+            if (allowedControls.includes(key)) {
+                return;
+            }
+
+            const operators = ['+', '-', '*', '/'];
+            if (operators.includes(key)) {
+                event.preventDefault();
+                const isConfirmed = confirm('هل تريد إجراء العملية الحسابية؟');
+                if (isConfirmed) {
+                    display.value += key;
+                }
+                return;
+            }
+
+            const allowedNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.'];
+            if (!allowedNumbers.includes(key)) {
+                event.preventDefault();
+            }
+        }
+    </script>
+</body>
+</html>
